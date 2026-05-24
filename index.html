@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignalMind Observability</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SM</div>
+        <div>
+          <strong>SignalMind</strong>
+          <span>AI Observability</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="active" data-view="overview">Overview</button>
+        <button data-view="latency">Latency</button>
+        <button data-view="rootcause">Root Cause</button>
+        <button data-view="traces">Traces</button>
+        <button data-view="deployments">Deployments</button>
+      </nav>
+      <div class="environment">
+        <span>Environment</span>
+        <strong>Production</strong>
+      </div>
+    </aside>
+
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">E-commerce checkout cluster</p>
+          <h1>AI-driven OpenTelemetry operations console</h1>
+        </div>
+      <div class="topbar-actions">
+          <span id="backendStatus" class="connection">Checking API</span>
+          <button id="injectIncident" class="secondary">Inject Incident</button>
+          <button id="resolveIncident" class="primary">Auto-Heal</button>
+      </div>
+      </header>
+
+      <section class="status-strip">
+        <article>
+          <span>Severity</span>
+          <strong id="severity">Normal</strong>
+        </article>
+        <article>
+          <span>p99 Latency</span>
+          <strong id="p99">0 ms</strong>
+        </article>
+        <article>
+          <span>Error Rate</span>
+          <strong id="errors">0%</strong>
+        </article>
+        <article>
+          <span>AI Confidence</span>
+          <strong id="confidence">0%</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="main-column">
+          <section class="panel view" id="overview">
+            <div class="panel-head">
+              <div>
+                <h2>Live Service Health</h2>
+                <p>Telemetry from services, dependencies, and user-facing checkout paths.</p>
+              </div>
+              <span id="lastUpdated">Updated now</span>
+            </div>
+            <div class="service-grid" id="serviceGrid"></div>
+          </section>
+
+          <section class="panel view hidden" id="latency">
+            <div class="panel-head">
+              <div>
+                <h2>Real-Time Latency Breakdown</h2>
+                <p>p50, p90, and p99 behavior across the active sliding window.</p>
+              </div>
+            </div>
+            <canvas id="latencyChart" width="980" height="340"></canvas>
+          </section>
+
+          <section class="panel view hidden" id="rootcause">
+            <div class="panel-head">
+              <div>
+                <h2>Root-Cause Correlation</h2>
+                <p>Sliding-window correlation, lead-lag timing, and topology proximity ranking.</p>
+              </div>
+            </div>
+            <div class="ranking" id="ranking"></div>
+          </section>
+
+          <section class="panel view hidden" id="traces">
+            <div class="panel-head">
+              <div>
+                <h2>Span Waterfall</h2>
+                <p>Current checkout trace with blocking spans highlighted.</p>
+              </div>
+            </div>
+            <div class="waterfall" id="waterfall"></div>
+          </section>
+
+          <section class="panel view hidden" id="deployments">
+            <div class="panel-head">
+              <div>
+                <h2>Deployment Impact</h2>
+                <p>Release markers correlated against latency and error movement.</p>
+              </div>
+            </div>
+            <div class="release-grid" id="releaseGrid"></div>
+          </section>
+        </div>
+
+        <aside class="insight-column">
+          <section class="panel ai-panel">
+            <div class="panel-head compact">
+              <h2>AI Incident Brief</h2>
+              <span id="incidentId">INC-2026-001</span>
+            </div>
+            <div id="aiSummary" class="summary"></div>
+            <div class="guardrail">
+              <span>Auto-heal policy</span>
+              <strong id="guardrail">Waiting for threshold</strong>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head compact">
+              <h2>Dependency Graph</h2>
+            </div>
+            <div class="graph" id="dependencyGraph"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
